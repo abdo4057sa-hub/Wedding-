@@ -1,0 +1,481 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.wedding-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+}
+
+/* الصفحة الأولى: الظرف */
+.envelope-wrapper {
+    position: relative;
+    width: 35%;
+    max-width: 400px;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.envelope {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+/* الصفحة الثانية: الفريم والكلام */
+.frame-container {
+    position: relative;
+    z-index: 10;
+    width: 80%;
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: frameFadeIn 1.5s ease-out forwards;
+    opacity: 0;
+}
+
+.frame-img {
+    width: 100%;
+    height: auto;
+}
+
+.text-container {
+    position: absolute;
+    width: 75%;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* الحركة الأولى: الزوم عند الدخول، ثم الحركة المستمرة: الطفو */
+    animation: textZoomIn 1s ease-out 1.5s forwards, 
+               floating 3s ease-in-out 2.5s infinite; 
+    opacity: 0;
+    cursor: pointer;
+}
+
+.names-img {
+    width: 100%;
+    height: auto;
+    transition: all 0.5s ease;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+}
+
+.names-img:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.6));
+}
+
+.custom-names {
+    font-family: 'Monotype Corsiva', 'Apple Chancery', cursive;
+    font-size: 4rem;
+    color: #fff;
+    margin:0;
+    text-align:center;
+    transition: transform 0.3s ease;
+}
+
+.custom-names:hover {
+    transform: scale(1.1);
+}
+
+/* حركات الظهور والتفاعل */
+@keyframes frameFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotate(-2deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes textZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* الصفحة الثالثة: الخلفية المتدرجة الرومانسية */
+.details-page-bg {
+    background-color: #A33A3A !important; /* لون أحمر هادئ وجميل */
+    background-image: none !important;
+}
+
+a {
+    text-decoration: none !important; /* إزالة الخطوط الزرقاء من جميع الروابط في الموقع */
+    color: inherit;
+}
+
+.details-card {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 60px 20px;
+    background: transparent; /* إزالة خلفية الكارت */
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    overflow-y: auto; /* السماح بالتمرير إذا كان المحتوى طويلاً */
+}
+
+.details-content {
+    width: 100%;
+    max-width: 800px;
+    color: #fff;
+    text-align: center;
+    z-index: 20;
+}
+
+.forever-text {
+    font-family: 'Monotype Corsiva', 'Apple Chancery', 'ITC Zapf Chancery', 'URW Chancery L', cursive;
+    font-size: 5rem; /* تكبير الخط */
+    margin-bottom: 30px;
+    color: #fff;
+    text-shadow: none;
+    font-weight: normal;
+}
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px; /* فجوة متساوية */
+    margin: 10px 0;
+    width: 100%;
+}
+
+.countdown-item {
+    text-align: center;
+    width: 100px; /* زيادة العرض قليلاً للاحتواء */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.countdown-item span {
+    font-size: 4.5rem;
+    font-weight: 300;
+    display: block;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    line-height: 1;
+}
+
+.countdown-item .label {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-top: 10px; /* مسافة بين الرقم والكلمة */
+    opacity: 0.9;
+}
+
+.countdown-colon {
+    font-size: 3.5rem;
+    color: #fff;
+    line-height: 1;
+    display: flex;
+    align-items: flex-start; /* محاذاة النقطتين مع الأرقام من الأعلى */
+    padding-top: 10px;
+    height: 4.5rem; /* نفس ارتفاع الأرقام تقريباً */
+}
+
+.bottom-images {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+    padding-bottom: 40px;
+}
+
+.bottom-images a {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    text-decoration: none;
+}
+
+.bottom-images img {
+    width: 95%; /* تكبير الصورة لتشغل معظم العرض */
+    max-width: 800px; /* زيادة الحد الأقصى للعرض */
+    height: auto;
+    border-radius: 0;
+    border: none;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.details-content h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    color: #fff0f5; /* وردي فاتح جداً */
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255, 182, 193, 0.5), transparent);
+    margin: 25px auto;
+    width: 70%;
+}
+
+.details-content .date, .details-content .location {
+    font-weight: bold;
+    color: #ffd1dc; /* وردي باستيل */
+    letter-spacing: 1px;
+}
+
+/* حركات الصفحة الثالثة */
+@keyframes cardSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* الصفحة الرابعة: البرواز والعين السحرية */
+.frame-p4-container {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.frame-p4-img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+}
+
+.magic-eye-wrapper {
+    position: absolute;
+    top: -200px; /* البداية من فوق خالص خارج الشاشة */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px; /* حجم العين السحرية */
+    z-index: 20;
+    animation: eyeDrop 2s ease-out 1s forwards; /* تنزل بعد ثانية واحدة */
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+}
+
+.magic-eye-img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+}
+
+@keyframes eyeDrop {
+    0% {
+        top: -200px;
+    }
+    100% {
+        top: 15%; /* تم تعديلها لتكون فوق الرؤوس بالضبط */
+    }
+}
+
+/* الصفحة الخامسة: تفاصيل الفندق والموعد */
+.page5-content {
+    width: 100%;
+    height: 100vh; /* ملء كامل الشاشة */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* توزيع العناصر (فوق، منتصف، تحت) */
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    z-index: 20;
+    padding: 60px 0; /* مسافة من الأعلى والأسفل */
+    box-sizing: border-box;
+}
+
+.wedding-names.large {
+    font-family: 'Monotype Corsiva', 'Apple Chancery', 'ITC Zapf Chancery', 'URW Chancery L', cursive;
+    font-size: 6rem;
+    margin: 0;
+    width: 100%;
+}
+
+.main-info-row {
+    display: flex;
+    justify-content: center; /* التوسيط في المنتصف */
+    align-items: center;
+    width: 100%;
+    margin: auto; /* يجعل القسم يتوسط المسافة بين الأسماء والخاتمة */
+    gap: 120px; /* زيادة المسافة بين الأيقونات أكثر */
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #000; /* تغيير لون النص للأسود */
+}
+
+.icon-circle {
+    width: 110px;
+    height: 110px;
+    border: 2px solid #000; /* تغيير لون الدائرة للأسود */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.05); /* خلفية سوداء خفيفة جداً */
+}
+
+.info-icon {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    filter: brightness(0); /* تحويل أي أيقونة ملونة للأسود تماماً */
+}
+
+.info-label {
+    font-family: 'beIN Black', 'Cairo', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    font-weight: normal;
+    color: #000; /* لون الكلمات التوضيحية أسود */
+}
+
+.info-value, .info-value-link {
+    font-family: 'Georgia', serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #000; /* لون القيم أسود */
+}
+
+.info-value-link {
+    text-decoration: none; /* إزالة الخط السفلي */
+    color: #000;
+}
+
+.footer-text.large {
+    font-family: 'Monotype Corsiva', cursive;
+    font-size: 4rem;
+    margin: 0;
+    opacity: 0.9;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    /* الصفحة الأولى */
+    .envelope-wrapper {
+        width: 70%;
+    }
+
+    /* الصفحة الثانية */
+    .frame-container {
+        width: 95%;
+    }
+
+    /* الصفحة الثالثة (العد التنازلي) */
+    .forever-text {
+        font-size: 3rem; /* تصغير الخط في الموبايل */
+    }
+    .countdown-container {
+        gap: 5px;
+    }
+    .countdown-item {
+        width: 60px;
+    }
+    .countdown-item span {
+        font-size: 2.5rem;
+    }
+    .countdown-item .label {
+        font-size: 0.7rem;
+    }
+    .countdown-colon {
+        font-size: 2rem;
+        height: 2.5rem;
+    }
+
+    /* الصفحة الرابعة (البرواز) */
+    .magic-eye-wrapper {
+        width: 50px;
+    }
+
+    /* الصفحة الخامسة (المعلومات) */
+    .wedding-names.large {
+        font-size: 3rem;
+    }
+    .main-info-row {
+        flex-direction: column; /* ترتيب العناصر تحت بعض في الموبايل */
+        gap: 40px;
+        margin: 40px 0;
+        padding: 0;
+    }
+    .info-item {
+        min-width: unset;
+    }
+    .icon-circle {
+        width: 80px;
+        height: 80px;
+    }
+    .info-icon {
+        width: 40px;
+        height: 40px;
+    }
+    .footer-text.large {
+        font-size: 2rem;
+        margin-top: 40px;
+    }
+}

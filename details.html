@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container details-page-bg">
+        <!-- Background section -->
+        
+        <!-- Details Card -->
+        <div class="details-card">
+            <!-- Details content -->
+            <div class="details-content">
+                <h1 class="forever-text">Forever start in</h1>
+                
+                <div id="countdown" class="countdown-container">
+                    <div class="countdown-item">
+                        <span id="days">000</span>
+                        <div class="label">Days</div>
+                    </div>
+                    <div class="countdown-colon">:</div>
+                    <div class="countdown-item">
+                        <span id="hours">00</span>
+                        <div class="label">Hours</div>
+                    </div>
+                    <div class="countdown-colon">:</div>
+                    <div class="countdown-item">
+                        <span id="minutes">00</span>
+                        <div class="label">Minutes</div>
+                    </div>
+                    <div class="countdown-colon">:</div>
+                    <div class="countdown-item">
+                        <span id="seconds">00</span>
+                        <div class="label">Seconds</div>
+                    </div>
+                </div>
+
+                <div class="bottom-images">
+                    <a href="page4.html">
+                        <img src="bottom_img2.jpg" alt="Wedding Couple">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set target date: Friday June 19th 2026 at 8:00 PM
+        const targetDate = new Date("2026-06-19T20:00:00");
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate.getTime() - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (document.getElementById("days")) document.getElementById("days").innerHTML = days;
+            if (document.getElementById("hours")) document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+            if (document.getElementById("minutes")) document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+            if (document.getElementById("seconds")) document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "EXPIRED";
+            }
+        }
+
+        updateCountdown();
+        const x = setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
